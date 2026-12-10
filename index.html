@@ -22,6 +22,43 @@
       --text-muted: #94a3b8;
       --text-dim: #64748b;
     }
+    /* حركة ناعمة للبطاقات والأزرار دون التأثير على الوظائف */
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.card,
+.service-card,
+button,
+.btn,
+a[href*="wa.me"],
+a[href*="whatsapp"] {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.card:hover,
+.service-card:hover,
+button:hover,
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+a[href*="wa.me"],
+a[href*="whatsapp"] {
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
     * {
       box-sizing: border-box;
